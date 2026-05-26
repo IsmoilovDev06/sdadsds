@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tizimga Kirish</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 md:p-8 dark:bg-slate-900 transition-colors duration-300">
+
+    <!-- Asosiy Konteyner -->
+    <div class="w-full max-w-md bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700/50 p-6 sm:p-8 transition-all duration-300 mb-6">
+        
+        <!-- Logotip va Sarlavha -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400 mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+            </div>
+            <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Xush kelibsiz</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Davom etish uchun hisobingizga kiring</p>
+        </div>
+
+        <!-- Bildirishnoma (Xatolik yoki Muvaffaqiyat uchun) -->
+        <div id="notification" class="hidden mb-4 p-4 rounded-xl text-sm transition-all duration-300"></div>
+
+        <!-- Forma qismi -->
+        <form id="loginForm" class="space-y-5">
+            <!-- Email Input -->
+            <div>
+                <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">E-pochta manzili</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25H4.5A2.25 2.25 0 012.25 17.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5H4.5a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                        </svg>
+                    </div>
+                    <input type="email" id="email" required placeholder="nom@example.com" 
+                        class="block w-full pl-11 pr-4 py-3 bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-sm">
+                </div>
+            </div>
+
+            <!-- Parol Input -->
+            <div>
+                <div class="flex justify-between items-center mb-1.5">
+                    <label for="password" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Parol</label>
+                    <a href="#" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">Parolni unutdingizmi?</a>
+                </div>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                        </svg>
+                    </div>
+                    <input type="password" id="password" required placeholder="Kamida 8 ta belgi" 
+                        class="block w-full pl-11 pr-11 py-3 bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-sm">
+                    <!-- Parolni Ko'rsatish/Yashirish Tugmasi -->
+                    <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5" id="eyeIcon">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Eslab qolish chekboksi -->
+            <div class="flex items-center">
+                <input id="remember" type="checkbox" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-600 rounded">
+                <label for="remember" class="ml-2 block text-sm text-slate-600 dark:text-slate-400">Meni tizimda eslab qol</label>
+            </div>
+
+            <!-- Kirish Tugmasi -->
+            <button type="submit" id="submitBtn" class="w-full flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-xl shadow-lg shadow-blue-500/10 hover:shadow-blue-500/20 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50">
+                <span id="btnText">Tizimga kirish</span>
+                <!-- Yuklanish Spinner -->
+                <svg id="btnSpinner" class="hidden animate-spin ml-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+            </button>
+        </form>
+
+    </div>
+
+    <!-- Virtual Disk / Fayllar bo'limi (Faqat ma'lumot kiritilgandan so'ng faollashadi) -->
+    <div id="fileSystemContainer" class="hidden w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl transition-all duration-500 transform translate-y-4">
+        <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-2">
+                <span class="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-500/20">
+                    <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                </span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Virtual disk tizimi</span>
+            </div>
+            <span class="text-xs text-slate-500">Yaratilgan fayl: malumot.txt</span>
+        </div>
+
+        <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto relative group">
+            <div class="absolute top-2 right-2 bg-slate-900 text-slate-500 text-[10px] px-2 py-0.5 rounded border border-slate-800">TXT</div>
+            <pre id="fileContent" class="whitespace-pre-wrap leading-relaxed"></pre>
+        </div>
+
+        <button id="downloadBtn" class="mt-4 w-full flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-medium py-2.5 px-4 rounded-xl border border-slate-700 transition-all duration-200 text-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4 text-emerald-400">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            <span>Faylni yuklab olish (.txt)</span>
+        </button>
+    </div>
+
+    <!-- JavaScript Interaktivligi -->
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const passwordInput = document.getElementById('password');
+        const togglePasswordBtn = document.getElementById('togglePassword');
+        const eyeIcon = document.getElementById('eyeIcon');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnSpinner = document.getElementById('btnSpinner');
+        const notification = document.getElementById('notification');
+        
+        // Virtual fayl tizimi elementlari
+        const fileSystemContainer = document.getElementById('fileSystemContainer');
+        const fileContent = document.getElementById('fileContent');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        let savedData = ""; // Fayl ichiga yoziladigan matn o'zgaruvchisi
+
+        // Parolni ko'rsatish/yashirish funksiyasi
+        togglePasswordBtn.addEventListener('click', () => {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+                `;
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                `;
+            }
+        });
+
+        // Bildirishnomani ko'rsatish
+        function showNotification(message, type = 'success') {
+            notification.textContent = message;
+            notification.className = 'mb-4 p-4 rounded-xl text-sm transition-all duration-300';
+            
+            if (type === 'success') {
+                notification.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200', 'dark:bg-emerald-500/10', 'dark:text-emerald-400', 'dark:border-emerald-500/20');
+            } else {
+                notification.classList.add('bg-rose-50', 'text-rose-800', 'border', 'border-rose-200', 'dark:bg-rose-500/10', 'dark:text-rose-400', 'dark:border-rose-500/20');
+            }
+            notification.classList.remove('hidden');
+        }
+
+        // Forma yuborilishi va faylga yozish
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = passwordInput.value;
+
+            // Kichik validatsiya (parol uzunligi)
+            if (password.length < 8) {
+                showNotification('Parol kamida 8 ta belgidan iborat bo\'lishi kerak!', 'error');
+                return;
+            }
+
+            // Yuklanish holatini yoqish
+            submitBtn.disabled = true;
+            btnText.textContent = "Tizimga kirilmoqda...";
+            btnSpinner.classList.remove('hidden');
+            notification.classList.add('hidden');
+
+            // 1.5 soniyali kirish simulyatsiyasi
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                btnText.textContent = "Tizimga kirish";
+                btnSpinner.classList.add('hidden');
+                
+                showNotification('Muvaffaqiyatli kirdingiz! Ma\'lumotlar faylga yozildi.', 'success');
+
+                // Ma'lumotlarni so'ralgan formatda tayyorlash
+                savedData = `login: ${email} parol: ${password}`;
+                
+                // Virtual fayl tarkibini yangilash va ko'rsatish
+                fileContent.textContent = savedData;
+                fileSystemContainer.classList.remove('hidden');
+                fileSystemContainer.classList.add('translate-y-0');
+                
+                loginForm.reset();
+            }, 1500);
+        });
+
+        // Faylni haqiqiy .txt formatida yuklab olish funksiyasi
+        downloadBtn.addEventListener('click', () => {
+            if (!savedData) return;
+            
+            const blob = new Blob([savedData], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            
+            link.href = url;
+            link.download = 'malumot.txt';
+            document.body.appendChild(link);
+            link.click();
+            
+            // Tozalash
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        });
+    </script>
+</body>
+</html>
